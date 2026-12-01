@@ -4,12 +4,13 @@ This is a factual log of how AI was used to build DocFlow. It records only event
 
 ## Tools
 
+- **ChatGPT**, before implementation: initial product planning, architecture recommendations, scope prioritization, and preparing the prompt (the assignment brief and constraints) given to Claude Code.
 - **Claude Code** (model: Claude Opus 5.5) in the Claude desktop app, with shell, file editing and a built-in browser for verification.
 - No paid APIs, AI features inside the product, or paid editor extensions.
 
 ## How the work was run
 
-1. **Planning first.** The AI proposed the milestone plan, architecture, directory layout and tradeoffs before writing code. The human approved it.
+1. **Planning first.** The human used ChatGPT to shape the product plan, architecture direction and scope priorities, and to prepare the prompt for Claude Code. From that prompt, Claude Code proposed the detailed milestone plan, directory layout and tradeoffs before writing code. The human approved it.
 2. **One milestone at a time.** The human approved the start of each milestone (M1 → M6) after reviewing a short report: tasks, files, verification, blockers. At the human's request, Milestone 2's code was drafted while the local Supabase images downloaded, but it was verified and reported only after Milestone 1.
 3. **Context recovery.** `PROJECT_STATUS.md` holds decisions, conventions and next actions, so no work depended on re-reading the whole conversation.
 4. **Verification before reporting.** Every milestone report was backed by commands actually run (lint, typecheck, tests, build) and browser checks against the local stack.
@@ -17,6 +18,8 @@ This is a factual log of how AI was used to build DocFlow. It records only event
 Timeline: the project was scaffolded at 14:38 local time on 2026-12-01 (first git commit). Milestones 1–5 were built and verified the same afternoon.
 
 ## What the AI generated
+
+Claude Code generated:
 
 - All source code, SQL migrations (schema, constraints, triggers, RLS policies, RPC), seed and setup scripts, tests, and these documents.
 - **Verification.** The AI drove the app in a browser as all three demo users. It used real clicks and typing for UI flows, and `fetch` calls from the signed-in page for API checks such as 401/403/404/409, forced failures and conflicts.
@@ -76,8 +79,18 @@ The AI's browser pane was sometimes hidden. In a hidden pane, `requestAnimationF
 
 ## Human involvement
 
-- The human set the requirements and constraints (zero cost, timebox, stack).
+- The human set the requirements and constraints (zero cost, timebox, stack), with planning help from ChatGPT as described above.
 - They approved the plan and each milestone, and chose to draft M2 in parallel with the database download.
 - For deployment they used their own accounts and did every authorization step themselves: creating the Supabase project, pasting keys, the GitHub ↔ Vercel connections and the email verification. They also confirmed which GitHub repo to use.
+- They recorded the walkthrough video.
 
-No separate human code review is claimed.
+### Human code review
+
+The author reviewed all of the source code line by line after it was generated. The review covered:
+
+- **Authorization:** the route-handler checks in `src/lib/authz.ts` and the API routes, and the RLS policies, helpers and triggers in `supabase/migrations`.
+- **Saving:** version-based saves and conflict handling in `src/components/editor/use-document-save.ts` and the document `PATCH` route.
+- **Import:** TXT validation in `src/lib/import.ts` and `src/app/api/import/route.ts`.
+- **Tests:** the authorization unit tests and RLS integration tests in `tests/`.
+
+The author found that the code worked as intended and made no changes as a result of the review.
