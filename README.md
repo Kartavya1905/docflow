@@ -39,7 +39,7 @@ Next.js 16 (App Router, Route Handlers, `proxy.ts`), React 19, TypeScript (stric
 
 ## Run locally
 
-Prerequisites: Node.js ≥ 20.12 (developed on 24) and Docker (for the local Supabase stack, no Supabase account needed).
+Prerequisites: Node.js 24 (recommended; developed on 24.22) or 22.12+, the minimum required by Vitest and supabase-js, and Docker (for the local Supabase stack, no Supabase account needed).
 
 ```bash
 npm install
