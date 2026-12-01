@@ -9,7 +9,7 @@
 | Architecture, data flow, decisions | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | AI usage log | [AI_WORKFLOW.md](AI_WORKFLOW.md) |
 | Live product URL | [LIVE_PRODUCT_URL.txt](LIVE_PRODUCT_URL.txt) |
-| Walkthrough video URL | [WALKTHROUGH_URL.txt](WALKTHROUGH_URL.txt) |
+| Walkthrough video | https://youtu.be/ofLzHYL42Xc ([WALKTHROUGH_URL.txt](WALKTHROUGH_URL.txt)) |
 | Environment template | [.env.example](.env.example) |
 | Database migrations | [supabase/migrations](supabase/migrations) |
 | Demo data initialization | [scripts/seed.ts](scripts/seed.ts), `npm run seed` / `npm run hosted:setup` |
