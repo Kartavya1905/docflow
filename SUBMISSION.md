@@ -37,6 +37,9 @@
   - duplicate, self and unknown-user shares are rejected.
 - **Authorization:** enforced by both the API and Postgres RLS/triggers. Unauthorized direct URLs and API calls get 404 (no access) or 403 (insufficient role).
 - **Tests:** 36 unit tests and 9 RLS integration tests, all passing. Lint, typecheck and production build pass.
+- **Deployed:** https://docflow-sandy-beta.vercel.app (Vercel Hobby + Supabase Free, public sign-up disabled).
+  - The live smoke test (`npm run smoke`) passed 26/26 checks.
+  - The RLS integration tests also passed 9/9 against the hosted database.
 
 ## Incomplete or not included
 

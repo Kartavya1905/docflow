@@ -8,7 +8,7 @@
 | 3 | Editor + save/autosave/concurrency | Done (verified 2026-12-01) |
 | 4 | TXT import + sharing | Done (verified 2026-12-01) |
 | 5 | Tests + hardening | Done (verified 2026-12-01) |
-| 6 | Deploy + deliverables | Pending |
+| 6 | Deploy + deliverables | Deployed + verified 2026-12-01; walkthrough video pending (owner) |
 
 ## Decisions
 - Next.js 16.4 (App Router): `src/proxy.ts` replaces middleware; `cacheComponents` disabled (fully dynamic, cookie-auth app).
@@ -26,10 +26,11 @@
 - Tests: `npm test` = 36 unit + 9 RLS integration (needs local stack + seed; skipped without env). Production check: `npm run build` + `next start -p 3401`.
 - Toolbar buttons preventDefault on mousedown (editor keeps focus/selection). Doc links use prefetch={false}.
 - Browser-pane testing caveat: when the pane is hidden, rAF stalls (Suspense reveal + Tiptap focus wait) until a screenshot repaints; not an app bug.
+- Hosted Supabase needs migration 003 (explicit API role grants). Public sign-ups disabled in Supabase Auth. Secrets live only in git-ignored .env.local / .env.hosted.local.
 
 ## Blockers
-- Hosted deployment (M6) needs a free Supabase cloud project + Vercel account created by the owner (Claude cannot create accounts).
+- None. Remaining owner tasks: record 3-5 min walkthrough, put its URL in WALKTHROUGH_URL.txt, submit to Google Drive; optionally narrow the Vercel GitHub app to the docflow repo only.
 
 ## Next actions
-- Await approval for M6 (owner creates free Supabase cloud project + Vercel account; push migrations, seed, deploy, verify live; write README, ARCHITECTURE, AI_WORKFLOW, SUBMISSION, URL files).
+- Live: https://docflow-sandy-beta.vercel.app (Vercel Hobby, GitHub Kartavya1905/docflow main auto-deploys). Supabase project ref oyzecesaqeskvriaqxua (us-east-2, free; pauses after ~7 days idle). Smoke: `npm run smoke -- <url>`.
 - Local run: `npm run db:start`, `npm run seed`, `npm run dev` (port 3400). `npm run typecheck` runs `next typegen` first.

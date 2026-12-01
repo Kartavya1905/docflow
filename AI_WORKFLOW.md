@@ -39,6 +39,20 @@ Timeline: the project was scaffolded at 14:38 local time on 2026-12-01 (first gi
 | Dashboard links prefetching document pages | Once, a reopened doc showed an old tab title (not reproducible) | `prefetch={false}` on document links so reopening always loads fresh data |
 | Hosted setup script using `supabase db push --db-url` | The installed CLI (v3) has no `--db-url`; `--help` shows `--remote=<url>` | Switched to `--remote=<url>` and call the CLI's JS entry directly |
 
+## Deployment (Milestone 6)
+
+| Step | What happened |
+|---|---|
+| Git history | The scaffold's initial commit carried the author's personal email. The AI rewrote that local, unpushed commit to the GitHub noreply address before the first push. |
+| Repo | Pushed to the empty public repo `Kartavya1905/docflow`, after the human confirmed it was meant for this build. |
+| Hosted schema | The human created the Supabase project. The AI applied the migrations through the Supabase SQL editor in the human's browser and recorded them in `supabase_migrations.schema_migrations`. No database password was needed. A verification query confirmed 3 tables, 8 policies, 3 triggers and RLS on. |
+| Hosted seed failure | The first seed failed with `permission denied for table profiles`. New hosted projects don't auto-grant table privileges to API roles; the local CLI stack does, so 45 local tests had not caught it. The AI added migration `20261201000003_grants.sql` with least-privilege grants, applied it locally (tests still 45/45) and on the hosted database, then re-seeded (idempotent). |
+| Hosted RLS test | The 9 RLS integration tests were run against the hosted database: 9/9 passed. |
+| Sign-ups | The AI turned off "Allow new users to sign up" in Supabase Auth. Verified: `signUp` via the API now returns "Signups not allowed for this instance". |
+| Credentials | The human pasted the Supabase keys into the git-ignored `.env.hosted.local` and the publishable key into Vercel. The human also did the GitHub authorizations (Vercel login connection, Vercel GitHub app install) and Vercel's email verification code. The AI did not enter API keys, passwords or codes into web forms. |
+| Vercel | Imported with the preset changed from "Other" to Next.js and only the two public env vars. Deployed to production in 45 s. |
+| Live verification | New script `scripts/smoke-live.mjs` signs in the demo users through `@supabase/ssr` and runs the full flow against the live URL. 26/26 checks passed, covering: signed-out redirect and 401; create, versioned save, stale 409, reopen and rename; TXT import with HTML kept as text, and a non-TXT 415; share, duplicate 409, self 400 and unknown 404; Bob edits but gets 403 on rename and sharing; Alice sees Bob's edit; Carol gets 404 on API and page; cleanup. The live login page was also checked visually while signed out. |
+
 ## Suggestions not taken
 
 - The Supabase CLI suggested switching to its experimental local stack. This was not adopted; the stable default stack was used.
@@ -64,6 +78,6 @@ The AI's browser pane was sometimes hidden. In a hidden pane, `requestAnimationF
 
 - The human set the requirements and constraints (zero cost, timebox, stack).
 - They approved the plan and each milestone, and chose to draft M2 in parallel with the database download.
-- For deployment they use their own accounts: Vercel was already signed in in their Chrome. Account actions such as creating projects and granting access are confirmed by the human.
+- For deployment they used their own accounts and did every authorization step themselves: creating the Supabase project, pasting keys, the GitHub ↔ Vercel connections and the email verification. They also confirmed which GitHub repo to use.
 
 No separate human code review is claimed.
