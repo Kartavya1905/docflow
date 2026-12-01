@@ -8,7 +8,7 @@
 | 3 | Editor + save/autosave/concurrency | Done (verified 2026-12-01) |
 | 4 | TXT import + sharing | Done (verified 2026-12-01) |
 | 5 | Tests + hardening | Done (verified 2026-12-01) |
-| 6 | Deploy + deliverables | Deployed + verified 2026-12-01; walkthrough video pending (owner) |
+| 6 | Deploy + deliverables | Deployed + verified 2026-12-01; walkthrough video https://youtu.be/ofLzHYL42Xc |
 
 ## Decisions
 - Next.js 16.4 (App Router): `src/proxy.ts` replaces middleware; `cacheComponents` disabled (fully dynamic, cookie-auth app).
@@ -29,7 +29,7 @@
 - Hosted Supabase needs migration 003 (explicit API role grants). Public sign-ups disabled in Supabase Auth. Secrets live only in git-ignored .env.local / .env.hosted.local.
 
 ## Blockers
-- None. Remaining owner tasks: record 3-5 min walkthrough, put its URL in WALKTHROUGH_URL.txt, submit to Google Drive; optionally narrow the Vercel GitHub app to the docflow repo only.
+- None. Remaining owner tasks: submit to Google Drive; optionally narrow the Vercel GitHub app to the docflow repo only.
 
 ## Next actions
 - Live: https://docflow-sandy-beta.vercel.app (Vercel Hobby, GitHub Kartavya1905/docflow main auto-deploys). Supabase project ref oyzecesaqeskvriaqxua (us-east-2, free; pauses after ~7 days idle). Smoke: `npm run smoke -- <url>`.

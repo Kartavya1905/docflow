@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: create rich-text documents, autosave them safely, import `.txt` files and share documents with other users.
 
-**Live product:** https://docflow-sandy-beta.vercel.app · **Walkthrough:** see [`WALKTHROUGH_URL.txt`](WALKTHROUGH_URL.txt)
+**Live product:** https://docflow-sandy-beta.vercel.app · **Walkthrough video:** https://youtu.be/ofLzHYL42Xc
 
 ## Demo accounts
 
