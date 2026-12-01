@@ -13,7 +13,8 @@
     "db:start": "supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript > src/lib/database.types.ts",
-    "hosted:setup": "node scripts/setup-hosted.mjs"
+    "hosted:setup": "node scripts/setup-hosted.mjs",
+    "smoke": "node --env-file=.env.hosted.local scripts/smoke-live.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: create rich-text documents, autosave them safely, import `.txt` files and share documents with other users.
 
-**Live product:** see [`LIVE_PRODUCT_URL.txt`](LIVE_PRODUCT_URL.txt) · **Walkthrough:** see [`WALKTHROUGH_URL.txt`](WALKTHROUGH_URL.txt)
+**Live product:** https://docflow-sandy-beta.vercel.app · **Walkthrough:** see [`WALKTHROUGH_URL.txt`](WALKTHROUGH_URL.txt)
 
 ## Demo accounts
 
@@ -59,6 +59,7 @@ npm run dev             # http://localhost:3400
 | `npm run db:reset` | Recreate the local database from migrations (run `seed` afterwards) |
 | `npm run db:types` | Regenerate `src/lib/database.types.ts` from the local schema |
 | `npm run hosted:setup` | Apply migrations + seed a hosted Supabase project (reads `.env.hosted.local`) |
+| `npm run smoke -- <url>` | Live end-to-end API smoke test (26 checks) against a deployment, using the demo accounts |
 
 The integration tests (`tests/integration/rls.test.ts`) sign in as each demo user and talk to Postgres directly. They need the local stack running and seeded, and are skipped when Supabase env vars are absent.
 
@@ -75,9 +76,17 @@ See [`.env.example`](.env.example).
 
 ## Deploy (free tiers)
 
-1. Create a free Supabase project. In Authentication settings, turn off "Allow new users to sign up" (the app has no sign-up flow).
-2. Create `.env.hosted.local` with the project URL, secret key and the **Session pooler** connection string, then run `npm run hosted:setup`.
-3. Import the GitHub repo in Vercel and set only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, then deploy.
+The live deployment uses Vercel Hobby and Supabase Free: https://docflow-sandy-beta.vercel.app
+
+1. Create a free Supabase project. In Authentication > Sign In / Providers, turn off "Allow new users to sign up" (the app has no sign-up flow).
+2. Apply the three files in `supabase/migrations` in order. Use either:
+   - `npm run hosted:setup` with `SUPABASE_DB_URL` (Session pooler string) in `.env.hosted.local`, or
+   - the Supabase SQL editor.
+
+   Migration `…003_grants.sql` matters: new hosted projects don't auto-grant table privileges to the API roles.
+3. Put the project URL, publishable key and secret key in `.env.hosted.local` and run `npx tsx --env-file=.env.hosted.local scripts/seed.ts` (idempotent).
+4. Import the GitHub repo in Vercel with the Next.js preset. Set only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, then deploy.
+5. Verify with `npm run smoke -- https://<your-app>.vercel.app`.
 
 ## Project structure
 
